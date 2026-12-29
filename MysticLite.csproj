@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <None Include="Modules\*.bin" CopyToOutputDirectory="PreserveNewest" LinkBase="Modules" />
+    <None Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
     <Resource Include="Assets\app.ico" />
   </ItemGroup>
 

@@ -55,7 +55,7 @@ jobs:
         run: |
           $version = '${{ steps.version.outputs.version }}'
           $stage = 'dist/stage'
-          $required = @('MysticLite.exe','MysticLite.dll','MysticLite.deps.json','MysticLite.runtimeconfig.json','HidSharp.dll','Modules\SmbusI801.bin','Modules\SmbusPIIX4.bin')
+          $required = @('MysticLite.exe','MysticLite.dll','MysticLite.deps.json','MysticLite.runtimeconfig.json','HidSharp.dll','Modules\SmbusI801.bin','Modules\SmbusPIIX4.bin','LICENSE')
           foreach ($rel in $required) {
             $item = Get-Item -LiteralPath (Join-Path $stage $rel) -ErrorAction Stop
             if ($item.Length -eq 0) { throw "Empty published file: $rel" }

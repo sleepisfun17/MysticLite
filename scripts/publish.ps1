@@ -108,7 +108,7 @@ try {
         Remove-Item -LiteralPath $legacyConfig -Force
         Write-PublishMessage 'Removed stale Publish\config.json so builds stay machine-independent.'
     }
-    $required = @('MysticLite.exe','MysticLite.dll','MysticLite.deps.json','MysticLite.runtimeconfig.json','HidSharp.dll','Modules\SmbusI801.bin','Modules\SmbusPIIX4.bin')
+    $required = @('MysticLite.exe','MysticLite.dll','MysticLite.deps.json','MysticLite.runtimeconfig.json','HidSharp.dll','Modules\SmbusI801.bin','Modules\SmbusPIIX4.bin','LICENSE')
     foreach ($relative in $required) {
         $file = Get-Item -LiteralPath (Join-Path $destination $relative)
         if ($file.Length -eq 0) { throw "Empty published file: $relative" }

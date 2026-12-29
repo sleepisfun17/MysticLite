@@ -2,6 +2,10 @@
 
 All notable changes to MysticLite are documented here.
 
+## [Unreleased]
+
+- MysticLite is now licensed under GPL-3.0-or-later, and the download includes the license file.
+
 ## [1.0.1]
 
 - Fix startup crash (`TypeInitializationException` in `UpdateService` static field order); defer `HttpClient` creation until an update check runs.
