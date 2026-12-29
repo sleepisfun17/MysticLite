@@ -19,11 +19,12 @@ public static class UpdateService
     public const string RepoName = "MysticLite";
     private const string LatestReleaseUrl = $"https://api.github.com/repos/{RepoOwner}/{RepoName}/releases/latest";
 
-    private static readonly HttpClient Http = CreateHttpClient();
-
     public static Version CurrentVersion { get; } = ReadCurrentVersion();
 
     public static string CurrentVersionText => AppVersion.Format(CurrentVersion);
+
+    private static readonly Lazy<HttpClient> LazyHttp = new(CreateHttpClient);
+    private static HttpClient Http => LazyHttp.Value;
 
     private static Version ReadCurrentVersion()
     {

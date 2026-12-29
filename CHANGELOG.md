@@ -2,6 +2,10 @@
 
 All notable changes to MysticLite are documented here.
 
+## [1.0.1]
+
+- Fix startup crash (`TypeInitializationException` in `UpdateService` static field order); defer `HttpClient` creation until an update check runs.
+
 ## [1.0.0]
 
 - Lightweight dark WPF + tray utility for MSI (MS-7D91 / MS-7D98) and ASRock B550 Steel Legend motherboards, ENE/HyperX RAM (via PawnIO SMBus), and PowerColor Red Devil RX 9070 XT GPU (via AMD ADL I2C).
