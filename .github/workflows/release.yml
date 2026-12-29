@@ -41,7 +41,7 @@ jobs:
 
       - name: Restore packages from lock files
         run: |
-          dotnet restore MysticLite.csproj -r win-x64 --locked-mode
+          dotnet restore MysticLite.csproj -r win-x64 -p:PublishReadyToRun=true --locked-mode
           dotnet restore MysticLite.Tests/MysticLite.Tests.csproj --locked-mode
 
       - name: Run unit tests
