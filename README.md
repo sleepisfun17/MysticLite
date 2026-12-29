@@ -85,4 +85,4 @@ MysticLite is a personal project and is not affiliated with MSI, ASRock, G.Skill
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). Parts of the lighting code follow OpenRGB, which is GPL-2.0-or-later. The files in `Modules` keep their own license.
+[GPL-3.0-or-later](LICENSE). Parts of the lighting code follow OpenRGB, which is GPL-2.0-or-later. HidSharp and the PawnIO modules keep their own licenses; see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

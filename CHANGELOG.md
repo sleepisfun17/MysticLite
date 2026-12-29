@@ -2,9 +2,10 @@
 
 All notable changes to MysticLite are documented here.
 
-## [Unreleased]
+## [1.0.2]
 
-- MysticLite is now licensed under GPL-3.0-or-later, and the download includes the license file.
+- MysticLite is now licensed under GPL-3.0-or-later.
+- The download includes the license and the notices for HidSharp and the PawnIO modules. The app itself works the same as 1.0.1.
 
 ## [1.0.1]
 
