@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pure logic is linked as source so tests never load (or lock) the WPF exe. -->
+    <Compile Include="..\Models\LightingConfig.cs" Link="Linked\LightingConfig.cs" />
+    <Compile Include="..\Models\ApplyTargets.cs" Link="Linked\ApplyTargets.cs" />
+    <Compile Include="..\Models\AppUpdate.cs" Link="Linked\AppUpdate.cs" />
+    <Compile Include="..\Hid\ReportEncoder.cs" Link="Linked\ReportEncoder.cs" />
+    <Compile Include="..\Hid\MsiBoard.cs" Link="Linked\MsiBoard.cs" />
+    <Compile Include="..\Hid\AsrockPolychromeEncoder.cs" Link="Linked\AsrockPolychromeEncoder.cs" />
+    <Compile Include="..\Gpu\RedDevilEncoding.cs" Link="Linked\RedDevilEncoding.cs" />
+    <Compile Include="..\Smbus\EneEncoding.cs" Link="Linked\EneEncoding.cs" />
+    <Compile Include="..\Smbus\HyperXEncoding.cs" Link="Linked\HyperXEncoding.cs" />
+    <Compile Include="..\Models\ColorMath.cs" Link="Linked\ColorMath.cs" />
+    <Compile Include="..\Models\ColorPalettes.cs" Link="Linked\ColorPalettes.cs" />
+    <Compile Include="..\Services\PresenceState.cs" Link="Linked\PresenceState.cs" />
+    <Compile Include="..\Services\TaskXml.cs" Link="Linked\TaskXml.cs" />
+    <Compile Include="..\Hid\ReportAnalyzer.cs" Link="Linked\ReportAnalyzer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

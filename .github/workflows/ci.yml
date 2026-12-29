@@ -1,0 +1,46 @@
+# Builds MysticLite and runs the unit tests on every push to main and every pull request.
+# The app is never launched here (it needs Administrator and real RGB hardware).
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Record toolchain versions
+        run: dotnet --info
+
+      - name: Restore packages from lock files
+        run: |
+          dotnet restore MysticLite.csproj -r win-x64 --locked-mode
+          dotnet restore MysticLite.Tests/MysticLite.Tests.csproj --locked-mode
+
+      - name: Build the app
+        run: dotnet build MysticLite.csproj -c Release -r win-x64 --no-restore
+
+      - name: Run unit tests
+        run: dotnet test MysticLite.Tests/MysticLite.Tests.csproj -c Release --no-restore --verbosity minimal

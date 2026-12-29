@@ -1,0 +1,17 @@
+# Build outputs
+bin/
+obj/
+Publish/
+TestResults/
+*.user
+*.suo
+*.pdb
+
+# Local diagnostics & runtime files
+capture-report-*.txt
+capture-modes-*.txt
+mysticlite.log
+config.json
+MysticLite - Shortcut.lnk
+release-notes.md
+dist/

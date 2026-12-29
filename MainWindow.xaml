@@ -1,0 +1,219 @@
+<Window x:Class="MysticLite.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:MysticLite.Controls"
+        Icon="Assets/app.ico"
+        Title="MysticLite"
+        Width="740"
+        Height="650"
+        PreviewKeyDown="OnWindowPreviewKeyDown"
+        WindowStyle="None"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{DynamicResource SurfaceBorderBrush}" BorderThickness="1" CornerRadius="8">
+        <DockPanel>
+            <!-- Title bar -->
+            <Grid DockPanel.Dock="Top" Height="38" Background="{DynamicResource SurfaceBrush}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Image Source="Assets/app.ico" Width="18" Height="18"/>
+                    <TextBlock Text="MysticLite" FontWeight="Bold" Margin="8,0,0,0" Foreground="{DynamicResource TitleTextBrush}"/>
+                    <TextBlock x:Name="BoardSubtitleText" Text="MSI MPG Z790 EDGE WIFI DDR4" FontSize="11" Margin="10,0,0,0" VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedTextBrush}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource CaptionButton}" Tag="M0,0 L10,0" ToolTip="Minimise to tray" Click="OnMinimiseClick"/>
+                    <Button Style="{StaticResource CaptionButton}" Tag="M0,0 L10,10 M10,0 L0,10" ToolTip="Close to tray" Click="OnCloseClick"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Footer -->
+            <Grid DockPanel.Dock="Bottom" Margin="16,0,16,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="StatusPill" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,12,0"
+                        CornerRadius="12" BorderThickness="1" Padding="10,4"
+                        Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource SurfaceBorderBrush}">
+                    <TextBlock x:Name="StatusTextBlock" Text="Ready. Changes apply live and save automatically." FontSize="11.5"
+                               Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"/>
+                </Border>
+                <Button x:Name="ApplyButton" Grid.Column="1" MinWidth="150" Style="{StaticResource DarkButton}" Content="Re-apply" Click="OnApplyNowClick"
+                        ToolTip="Send the current settings to the hardware again"/>
+            </Grid>
+
+            <TabControl Margin="16,10,16,4">
+                <TabItem Header="Lighting">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                    <Border Style="{StaticResource Card}" Padding="12,10,12,4">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Text="APPLIES TO" Style="{StaticResource Caption}" Margin="0,7,14,0" VerticalAlignment="Top"/>
+                            <WrapPanel x:Name="ZoneChipsPanel"/>
+                        </DockPanel>
+                    </Border>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="346"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="44"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border x:Name="PreviewBorder" Width="36" Height="30" HorizontalAlignment="Left" CornerRadius="6"
+                                                BorderThickness="1" BorderBrush="{DynamicResource InputBorderBrush}"/>
+                                        <TextBox x:Name="HexTextBox" Grid.Column="1" Style="{StaticResource DarkTextBox}" Text="#6366F1"
+                                                 TextChanged="OnHexTextChanged" LostFocus="OnHexCommit" KeyDown="OnHexKeyDown"
+                                                 ToolTip="#RRGGBB, #RGB or rgb(r,g,b)"/>
+                                    </Grid>
+                                    <ctl:ColorPickerPanel x:Name="Picker" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Border Background="{DynamicResource InputBackgroundBrush}" BorderBrush="{DynamicResource InputBorderBrush}"
+                                            BorderThickness="1" CornerRadius="10" Padding="3" Margin="0,0,0,14">
+                                        <UniformGrid Columns="4">
+                                            <RadioButton x:Name="ModeSteady" GroupName="mode" Tag="Steady" Content="Steady" Style="{StaticResource Segment}" Checked="OnModeChecked"/>
+                                            <RadioButton x:Name="ModeBreathing" GroupName="mode" Tag="Breathing" Content="Breathing" Style="{StaticResource Segment}" Checked="OnModeChecked"/>
+                                            <RadioButton x:Name="ModeRainbow" GroupName="mode" Tag="Rainbow" Content="Rainbow" Style="{StaticResource Segment}" Checked="OnModeChecked"/>
+                                            <RadioButton x:Name="ModeOff" GroupName="mode" Tag="Off" Content="Off" Style="{StaticResource Segment}" Checked="OnModeChecked"/>
+                                        </UniformGrid>
+                                    </Border>
+                                    <DockPanel Margin="0,0,0,4">
+                                        <TextBlock x:Name="BrightnessLabel" Text="100%" Style="{StaticResource ValueText}" DockPanel.Dock="Right"/>
+                                        <TextBlock Text="BRIGHTNESS" Style="{StaticResource Caption}" Margin="0"/>
+                                    </DockPanel>
+                                    <Slider x:Name="BrightnessSlider" Minimum="0" Maximum="100" Value="100" ValueChanged="OnBrightnessChanged"/>
+                                    <TextBlock Text="0% turns the lights off; 1% is the dimmest." FontSize="11" Margin="0,2,0,0"
+                                               Foreground="{DynamicResource MutedTextBrush}"/>
+                                    <StackPanel x:Name="SpeedPanel" Margin="0,12,0,0">
+                                        <DockPanel Margin="0,0,0,4">
+                                            <TextBlock x:Name="SpeedLabel" Text="Medium" Style="{StaticResource ValueText}" DockPanel.Dock="Right"/>
+                                            <TextBlock Text="EFFECT SPEED" Style="{StaticResource Caption}" Margin="0"/>
+                                        </DockPanel>
+                                        <Slider x:Name="SpeedSlider" Minimum="0" Maximum="2" TickFrequency="1" IsSnapToTickEnabled="True" Value="1" ValueChanged="OnSpeedChanged"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource DarkButton}" Padding="10,3" FontSize="11"
+                                                Content="★ Save current" Click="OnAddFavoriteClick"/>
+                                        <TextBlock Text="FAVOURITES" Style="{StaticResource Caption}" Margin="0" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    <WrapPanel x:Name="SavedColorsPanel"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel x:Name="PresetsPanel"/>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="SUGGESTED FOR YOUR BUILD" Style="{StaticResource Caption}"/>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Case" FontSize="11" Margin="0,0,0,4" Foreground="{DynamicResource MutedTextBrush}"/>
+                                            <ComboBox x:Name="CaseComboBox" SelectionChanged="OnBuildChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Components" FontSize="11" Margin="0,0,0,4" Foreground="{DynamicResource MutedTextBrush}"/>
+                                            <ComboBox x:Name="PartsComboBox" SelectionChanged="OnBuildChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <WrapPanel x:Name="SuggestionsPanel"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="Profiles &amp; settings">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="PROFILE" Style="{StaticResource Caption}"/>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="130"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="ProfileComboBox" SelectionChanged="OnProfileSelected"/>
+                                    <Button x:Name="DeleteProfileButton" Grid.Column="2" Style="{StaticResource DarkButton}" Content="Delete" Click="OnDeleteProfileClick"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="130"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="ProfileNameBox" Style="{StaticResource DarkTextBox}" MaxLength="40" ToolTip="Name for the current lighting state"/>
+                                    <Button Grid.Column="2" Style="{StaticResource DarkButton}" Content="Save profile" Click="OnSaveProfileClick"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="SETTINGS" Style="{StaticResource Caption}"/>
+                                <CheckBox x:Name="PersistToFlashCheckBox" Margin="0,0,0,10" Content="Keep after power-off (the bottom button then reads &quot;Save to board memory&quot; and writes flash)"
+                                          Checked="OnControlChanged" Unchecked="OnControlChanged"/>
+                                <CheckBox x:Name="ReapplyCheckBox" Margin="0,0,0,12" Content="Re-apply after sleep / unlock (keeps MysticLite in the tray)"
+                                          Checked="OnReapplyChanged" Unchecked="OnReapplyChanged"/>
+                                <CheckBox x:Name="OffOnLockCheckBox" Margin="0,0,0,12" Content="Turn lights off while locked, screen off, or on Remote Desktop"
+                                          Checked="OnOffOnLockChanged" Unchecked="OnOffOnLockChanged"/>
+                                <Button x:Name="SchedulerButton" HorizontalAlignment="Left" Style="{StaticResource DarkButton}"
+                                        Content="Register Logon Task" Click="OnToggleSchedulerClick"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock x:Name="VersionTextBlock" DockPanel.Dock="Right" Text="v1.0.0" Style="{StaticResource ValueText}" Foreground="{DynamicResource MutedTextBrush}"/>
+                                    <TextBlock Text="UPDATES" Style="{StaticResource Caption}" Margin="0"/>
+                                </DockPanel>
+                                <CheckBox x:Name="CheckUpdatesCheckBox" Margin="0,0,0,12" Content="Check for updates automatically (once per day)"
+                                          Checked="OnCheckUpdatesChanged" Unchecked="OnCheckUpdatesChanged"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="CheckUpdateButton" Style="{StaticResource DarkButton}" Content="Check for updates" Click="OnCheckUpdateClick"/>
+                                    <Button x:Name="InstallUpdateButton" Margin="8,0,0,0" Style="{StaticResource AccentButton}" Content="Update now" Visibility="Collapsed" Click="OnInstallUpdateClick"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+    </Border>
+</Window>
